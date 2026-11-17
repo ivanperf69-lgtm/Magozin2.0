@@ -4,10 +4,26 @@
 #include <iostream>
 #include <string>
 #include <Windows.h>
+#include <iomanip>
 
 void Getline(std::wstring& str);
 
 
+inline void Err()
+{
+	std::wcout << L"Некорректный ввод";
+	Sleep(1500);
+}
+
+template <class arrType>
+void FillArray(arrType* dynamicArr, arrType* staticArr, size_t commonSize)
+{
+	for (size_t i = 0; i < commonSize; i++)
+	{
+		dynamicArr[i] = staticArr[i];
+	}
+
+}
 
 
 #endif // !_SERVICE_HPP_
