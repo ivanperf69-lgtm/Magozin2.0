@@ -16,7 +16,7 @@ bool IsNumber(const std::wstring& str)
 
 	for (size_t i = 0; i < str.size(); i++)
 	{
-		if (!std::isdigit(str[i]))
+		if (!std::iswdigit(str[i]))
 		{
 			std::wcout << L"Введёные данные не являються числом\n\n";
 			Sleep(1500);
@@ -24,4 +24,15 @@ bool IsNumber(const std::wstring& str)
 		}
 	}
 	return true;
+}
+
+bool IsNotSame(const std::wstring& str, std::wstring* nameArr, size_t arrSize)
+{
+	for (size_t i = 0; i < arrSize; i++)
+	{
+		if (nameArr[i] == str)
+		{
+			return false;
+		}
+	}
 }
